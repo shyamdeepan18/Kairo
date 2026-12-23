@@ -18,6 +18,16 @@ import type { LicenseService } from '../services/license-service.js';
 import type { PricingService } from '../services/pricing-service.js';
 import type { TenantContext } from '../middleware/tenant-context.js';
 
+export interface PortalUserContext {
+  id: string;
+  sessionId: string;
+  companyId: string;
+  partyType: 'supplier' | 'customer';
+  partyId: string;
+  email: string;
+  fullName: string;
+}
+
 // Extend JWT payload so request.user is typed everywhere
 declare module '@fastify/jwt' {
   interface FastifyJWT {
@@ -31,11 +41,20 @@ declare module '@fastify/jwt' {
       // Absent on the initial login token — the client must select a company.
       activeCompanyId?: string | null;
       activePlantId?: string | null;
+      // External Vendor / Customer portal isolation fields (GAP 11).
+      scope?: 'erp' | 'portal';
+      companyId?: string;
+      partyType?: 'supplier' | 'customer';
+      partyId?: string;
     };
     user: AuthUser & {
       sessionId: string;
       activeCompanyId?: string | null;
       activePlantId?: string | null;
+      scope?: 'erp' | 'portal';
+      companyId?: string;
+      partyType?: 'supplier' | 'customer';
+      partyId?: string;
     };
   }
 }
@@ -45,6 +64,8 @@ declare module 'fastify' {
     // Populated by resolveTenantContext from the trusted JWT/session state only.
     // The ONLY tenant source business routes may read. Never from headers/body.
     tenant?: TenantContext;
+    // Populated strictly by authenticatePortal for external vendor/customer sessions.
+    portalUser?: PortalUserContext;
   }
 }
 
@@ -53,6 +74,12 @@ declare module 'fastify' {
   interface FastifyInstance {
     // Phase 0 — auth
     authenticate: (
+      request: import('fastify').FastifyRequest,
+      reply: import('fastify').FastifyReply
+    ) => Promise<void>;
+
+    // GAP 11 — isolated external portal auth
+    authenticatePortal: (
       request: import('fastify').FastifyRequest,
       reply: import('fastify').FastifyReply
     ) => Promise<void>;

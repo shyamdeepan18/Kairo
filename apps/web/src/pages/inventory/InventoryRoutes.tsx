@@ -3,6 +3,8 @@ import { StockBalancesPage } from './StockBalances';
 import { StockLedgerPage } from './StockLedger';
 import { StockAdjustmentsPage } from './StockAdjustments';
 import { StockTransfersPage } from './StockTransfers';
+import { BatchTrackingPage } from './BatchTracking';
+import { SerialTrackingPage } from './SerialTracking';
 
 export function InventoryRoutes() {
   return (
@@ -12,8 +14,8 @@ export function InventoryRoutes() {
       <Route path="ledger"      element={<StockLedgerPage />} />
       <Route path="adjustments" element={<StockAdjustmentsPage />} />
       <Route path="transfers"   element={<StockTransfersPage />} />
-      <Route path="batches"     element={<StockBalancesPage />} />
-      <Route path="serials"     element={<StockBalancesPage />} />
+      <Route path="batches"     element={<BatchTrackingPage />} />
+      <Route path="serials"     element={<SerialTrackingPage />} />
     </Routes>
   );
 }

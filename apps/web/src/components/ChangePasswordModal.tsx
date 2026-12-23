@@ -39,7 +39,7 @@ export function ChangePasswordModal({ open, onClose }: ChangePasswordModalProps)
       onOk={() => form.submit()}
       confirmLoading={loading}
       okText="Update Password"
-      destroyOnClose
+      destroyOnHidden
     >
       <Form form={form} layout="vertical" onFinish={handleSubmit} requiredMark={false}>
         <Form.Item

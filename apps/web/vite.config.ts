@@ -10,7 +10,7 @@ export default defineConfig({
       // In dev, proxy /api calls to the local Fastify server.
       // In production (Docker), nginx handles this — see apps/web/Dockerfile.
       '/api': {
-        target: 'http://localhost:3000',
+        target: process.env.VITE_API_PROXY || 'http://127.0.0.1:3000',
         changeOrigin: true,
       },
     },

@@ -371,7 +371,7 @@ const reportsRoutes: FastifyPluginAsync = async (fastify) => {
             ELSE 0
           END as gross_margin_percent
         FROM delivery_note_lines dnl
-        JOIN delivery_notes dn ON dnl.delivery_note_id = dn.id
+        JOIN delivery_notes dn ON dnl.delivery_id = dn.id
         JOIN items i ON dnl.item_id = i.id
         JOIN customers c ON dn.customer_id = c.id
         WHERE dn.company_id = ${companyId}

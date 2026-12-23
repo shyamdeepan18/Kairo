@@ -205,6 +205,7 @@ export function CompanySettingsPage() {
           {
             key: 'gst',
             label: 'GST',
+            forceRender: true,
             children: (
               <div style={cardStyle}>
                 <Form
@@ -263,6 +264,7 @@ export function CompanySettingsPage() {
           {
             key: 'financial',
             label: 'Financial',
+            forceRender: true,
             children: (
               <div style={cardStyle}>
                 <Form

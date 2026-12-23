@@ -38,6 +38,10 @@ The following modules and gap resolutions have been fully implemented, integrate
 | **Dynamic Manufacturing Routing & Shopfloor Execution** | Breaks hardcoded quarry workflow. Supports arbitrary $n$-stage routing for food, textiles, pharma, and electronics. | `ProductionOrders.tsx` Routing Tab<br>`POST /manufacturing/orders/:id/operations/:seq/complete`<br>Shopfloor runtime entry, absorbs labor/machine costs into WIP GL. |
 | **Bank Reconciliation & Statement Ingestion** (GAP 10) | Automated matching and reconciliation between Bank Statements / API feeds and General Ledger entries. | `BankReconciliation.tsx`<br>`apps/api/src/routes/accounting.ts`<br>HDFC/ICICI/SBI feed ingestion, dual-ledger matching, auto-match detection, and audit locking. |
 | **Industry Blueprint Bundles** (Part 5) | Super-Admin console to activate tailored industry feature bundles across 5 industry categories. | `IndustryBlueprints.tsx`<br>`GET /admin/blueprints`<br>`POST /admin/companies/:id/apply-blueprint`<br>Dynamic module activation without microservices. |
+| **Vendor & Customer Self-Service Portal** (GAP 11) | Isolated external portal for suppliers (POs, ASNs, invoice uploads, payments, AP statement) and customers (SOs, dispatches, printable invoices, payment claims, AR statement). | `PortalLogin.tsx`, `SupplierPortal.tsx`, `CustomerPortal.tsx`, `PortalManagement.tsx`<br>`/api/portal/*`<br>Isolated JWT scope, staging review queues (never mutates SLE/GL directly). |
+| **Batch & Serial Tracking Screens** | Real database-backed FEFO batch register and serialized unit lifecycle views replacing shared StockBalances alias. | `BatchTracking.tsx`, `SerialTracking.tsx`<br>`GET /api/inventory/batches` & `/serials`<br>FEFO expiry sorting, QC status, and warranty/origin traceability. |
+| **HR & Payroll** | Departments, employees, attendance (LOP), leave approval workflow, pay periods, and Indian statutory payslips (EPF/ESI/PT/TDS). | `PayrollPage.tsx`<br>`/api/payroll/*`<br>Balanced GL templates (`payroll.payslip`, `payroll.payment`). |
+| **Fixed Assets & Depreciation** | Asset categories, capitalization, SLM/WDV period depreciation runs (idempotent), and disposal gain/loss posting. | `FixedAssetsPage.tsx`<br>`/api/fixed-assets/*`<br>Balanced GL templates (`fixed_asset.*`). |
 
 ---
 
@@ -147,11 +151,12 @@ These modules are designated for later phases as premium add-ons, cross-sell opp
 ---
 
 ### GAP 11: Vendor & Customer Self-Service Portal
-- **Status:** Planned for later phase.
+- **Status:** Completed & Verified (December 2026).
 - **Scope:**
-  - Lightweight external tenant authentication for suppliers and customers.
-  - **Supplier View:** View open POs, submit Advance Shipping Notices (ASN), upload GST invoices, review payment settlement schedules.
-  - **Customer View:** Track order dispatches, download GST invoices and delivery challans, view live ledger statements, initiate online payment reconciliation.
+  - Isolated external authentication (`portal_users`, `portal_sessions`, `authenticatePortal`, distinct `portal_refresh_token` cookie, internal `authenticate` rejects `scope === 'portal'`).
+  - **Supplier View (`/portal/supplier`):** View open POs, submit ASNs (`portal_asns`), upload GST invoice references (`portal_invoice_submissions`), view payment settlements, print AP statement.
+  - **Customer View (`/portal/customer`):** Track orders & dispatches (COGS stripped), view/print tax invoices, view live AR statement, submit payment claims (`portal_payment_claims`) with UTR.
+  - **Internal Admin Console (`/settings/portal-users`):** Create/disable/reset portal accounts and review staging queues.
 
 ---
 

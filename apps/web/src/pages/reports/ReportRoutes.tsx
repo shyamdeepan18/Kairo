@@ -4,6 +4,7 @@ import { StockLedgerReport } from './StockLedgerReport';
 import { GeneralLedgerReport } from './GeneralLedgerReport';
 import SalesReport from './SalesReport';
 import PurchaseReport from './PurchaseReport';
+import ManufacturingReport from './ManufacturingReport';
 
 export function ReportRoutes() {
   return (
@@ -16,6 +17,7 @@ export function ReportRoutes() {
       <Route path="finance" element={<GeneralLedgerReport />} />
       <Route path="sales" element={<SalesReport />} />
       <Route path="purchase" element={<PurchaseReport />} />
+      <Route path="manufacturing" element={<ManufacturingReport />} />
       
       <Route path="*" element={<PlaceholderPage title="Custom Report" moduleName="Reports" />} />
     </Routes>

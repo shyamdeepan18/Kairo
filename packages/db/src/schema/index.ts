@@ -15,4 +15,5 @@ export * from './admin.js';
 export * from './payroll.js';
 export * from './fixed-assets.js';
 export * from './notifications.js';
+export * from './portal.js';
 

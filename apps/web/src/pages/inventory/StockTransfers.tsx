@@ -574,7 +574,7 @@ export function StockTransfersPage() {
               <span className="text-xs text-slate-300 dark:text-slate-700">/</span>
               <span className="text-xs font-medium text-cyan-600 dark:text-cyan-400">Transfers</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               Stock Transfers
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">

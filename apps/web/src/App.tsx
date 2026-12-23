@@ -20,7 +20,13 @@ import { PlantsWarehousesPage } from './pages/settings/PlantsWarehouses';
 import { NumberSeriesPage } from './pages/settings/NumberSeries';
 import { TaxCodesPage } from './pages/settings/TaxCodes';
 import { CustomFieldsPage } from './pages/settings/CustomFields';
+import { PrintTemplatesPage } from './pages/settings/PrintTemplates';
+import { IntegrationsPage } from './pages/settings/Integrations';
+import { PortalManagementPage } from './pages/settings/PortalManagement';
 import { UserGuidePage } from './pages/settings/UserGuide';
+import { PortalLoginPage } from './pages/portal/PortalLogin';
+import { SupplierPortalPage } from './pages/portal/SupplierPortal';
+import { CustomerPortalPage } from './pages/portal/CustomerPortal';
 import { SuppliersPage, CustomersPage } from './pages/masters/Parties';
 import { SupplierDetailPage, CustomerDetailPage } from './pages/masters/PartyDetail';
 import { ItemsPage } from './pages/masters/Items';
@@ -32,6 +38,7 @@ import { InventoryRoutes } from './pages/inventory/InventoryRoutes';
 import { ManufacturingRoutes } from './pages/manufacturing/ManufacturingRoutes';
 import { AccountingRoutes } from './pages/accounting/AccountingRoutes';
 import { ReportRoutes } from './pages/reports/ReportRoutes';
+import { PayrollPage } from './pages/payroll/PayrollPage';
 import { PrintDocumentPage } from './pages/print/PrintDocument';
 import { AdminPortalPage } from './pages/admin/AdminPortal';
 
@@ -54,6 +61,12 @@ export function App() {
           <Routes>
             {/* Public */}
             <Route path="/login" element={<LoginPage />} />
+
+            {/* GAP 11: External Vendor & Customer Self-Service Portal (isolated auth) */}
+            <Route path="/portal" element={<Navigate to="/portal/login" replace />} />
+            <Route path="/portal/login" element={<PortalLoginPage />} />
+            <Route path="/portal/supplier" element={<SupplierPortalPage />} />
+            <Route path="/portal/customer" element={<CustomerPortalPage />} />
 
             {/* Authenticated — no plant required */}
             <Route element={<ProtectedRoute />}>
@@ -80,6 +93,9 @@ export function App() {
                     <Route path="coa" element={<ChartOfAccountsPage />} />
                     <Route path="tax-codes" element={<TaxCodesPage />} />
                     <Route path="custom-fields" element={<CustomFieldsPage />} />
+                    <Route path="print-templates" element={<PrintTemplatesPage />} />
+                    <Route path="integrations" element={<IntegrationsPage />} />
+                    <Route path="portal-users" element={<PortalManagementPage />} />
                     <Route path="user-guide" element={<UserGuidePage />} />
                   </Route>
 
@@ -106,6 +122,9 @@ export function App() {
 
                   {/* ── Phase 7: Accounting ─────────────────────────────── */}
                   <Route path="/accounting/*" element={<AccountingRoutes />} />
+
+                  {/* ── HR & Payroll ────────────────────────────────────── */}
+                  <Route path="/payroll" element={<PayrollPage />} />
 
                   {/* ── Phase 8: Reports ────────────────────────────────── */}
                   <Route path="/reports/*" element={<ReportRoutes />} />

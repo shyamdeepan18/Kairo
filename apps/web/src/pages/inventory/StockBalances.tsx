@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Package, Search, Filter, AlertTriangle, ArrowRightLeft, Boxes, 
   Download, Printer, Shield, Sliders, History, CheckCircle2, RotateCcw,
@@ -11,11 +12,13 @@ import { ItemFlowTracerModal } from './components/ItemFlowTracerModal';
 import { UnitConversionModule } from './components/UnitConversionModule';
 import { message } from 'antd'; 
 
-export function StockBalancesPage() {
+export function StockBalancesPage({ initialTab = 'STOCK' }: { initialTab?: 'STOCK' | 'EXPIRY' | 'ADJUSTMENTS' | 'ITEM_MASTER_RULES' | 'UNIT_CONVERSION' } = {}) {
+  const navigate = useNavigate();
   const { company } = usePlantStore();
   const hasPermission = usePermissionStore((s) => s.hasPermission);
   
-  const [activeTab, setActiveTab] = useState<'STOCK' | 'EXPIRY' | 'ADJUSTMENTS' | 'ITEM_MASTER_RULES' | 'UNIT_CONVERSION'>('STOCK');
+  const [activeTab, setActiveTab] = useState<'STOCK' | 'EXPIRY' | 'ADJUSTMENTS' | 'ITEM_MASTER_RULES' | 'UNIT_CONVERSION'>(initialTab);
+  useEffect(() => { setActiveTab(initialTab); }, [initialTab]);
   const [tracerModalOpen, setTracerModalOpen] = useState(false);
   const [selectedTracerBatch, setSelectedTracerBatch] = useState('AG-8811');
   const [selectedTracerItem, setSelectedTracerItem] = useState<{ id: string; name: string; batch: string; stock: number } | null>(null);
@@ -32,6 +35,7 @@ export function StockBalancesPage() {
 
   // Real API State
   const [rows, setRows] = useState<any[]>([]);
+  const [batches, setBatches] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [itemFilter, setItemFilter] = useState<string | undefined>();
   const [whFilter, setWhFilter] = useState<string | undefined>();
@@ -43,11 +47,14 @@ export function StockBalancesPage() {
     if (itemFilter) params.itemId = itemFilter;
     if (whFilter) params.warehouseId = whFilter;
     
-    inventoryApi.stockBalances.list(company.id, params)
-      .then((r) => setRows(r.data.length ? r.data : [
-        { id: '1', itemCode: 'ITM-001', itemName: 'Paracetamol 500mg (15s)', warehouseName: 'Main Store', quantityOnHand: 1804, primaryUom: 'TAB', valuationRatePaise: 800, valuationAmountPaise: 1443200, batches: 3, expiry: '2026-10-15', trend: 'up' },
-        { id: '2', itemCode: 'ITM-045', itemName: 'Augmentin 625 Duo (10s)', warehouseName: 'Main Store', quantityOnHand: 450, primaryUom: 'TAB', valuationRatePaise: 8500, valuationAmountPaise: 3825000, batches: 1, expiry: '2026-08-05', trend: 'down' }
-      ]))
+    Promise.all([
+      inventoryApi.stockBalances.list(company.id, params),
+      inventoryApi.batches.list().catch(() => []),
+    ])
+      .then(([r, b]) => {
+        setRows(r?.data ?? []);
+        setBatches(b ?? []);
+      })
       .catch((e) => message.error(invErr(e)))
       .finally(() => setLoading(false));
   }, [company?.id, itemFilter, whFilter]);
@@ -56,39 +63,58 @@ export function StockBalancesPage() {
 
   const canViewCost = hasPermission('field.purchase_cost.view');
 
-  const stockItems = rows.map((r, idx) => ({
-    id: r.itemId,
-    sku: r.itemCode,
-    name: r.itemName,
-    batches: r.batches || 1,
-    packs: Math.floor(r.quantityOnHand / 10),
-    loose: r.quantityOnHand % 10,
-    total: r.quantityOnHand,
-    val: canViewCost ? `₹ ${(r.valuationAmountPaise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}` : 'Restricted',
-    defaultBatch: 'B-SYS101',
-    nearestExpiry: r.expiry || '2026-10-15',
-    trend: r.trend || (idx % 2 === 0 ? 'up' : 'down')
-  }));
+  const stockItems = rows.map((r, idx) => {
+    const qty = Number(r.quantityOnHand || 0);
+    const valPaise = Number(r.valuationAmountPaise || 0);
+    return {
+      key: `${r.itemId || r.id || idx}-${r.warehouseId || r.warehouseName || idx}`,
+      id: r.itemId,
+      sku: r.itemCode,
+      name: r.itemName,
+      batches: Number(r.batches || 1),
+      packs: Math.floor(qty / 10),
+      loose: Number((qty % 10).toFixed(2)),
+      total: qty,
+      val: canViewCost ? `₹ ${(valPaise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}` : 'Restricted',
+      defaultBatch: r.batchNumber || '—',
+      nearestExpiry: r.expiry || '',
+      trend: r.trend || (idx % 2 === 0 ? 'up' : 'down')
+    };
+  });
 
   const checkExpiryWarning = (expiryDate: string) => {
     if (!expiryDate) return false;
     const expiry = new Date(expiryDate);
     const today = new Date();
-    const diffTime = Math.abs(expiry.getTime() - today.getTime());
+    const diffTime = expiry.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays <= 30 && expiry >= today;
+    return diffDays <= 90;
   };
 
-  const expiryItems = [
-    { batch: 'B-XYZ890', name: 'Almox 500mg', supplier: 'Apollo Distributors', stock: 15, expiry: '2026-08-15', days: 19, status: 'DRAFT_DEBIT_NOTE' },
-    { batch: 'C-77421', name: 'Benadryl Syrup 150ml', supplier: 'MedLife Pharma', stock: 5, expiry: '2026-09-01', days: 36, status: 'ACTION_NEEDED' }
-  ];
+  const todayMs = new Date().setHours(0, 0, 0, 0);
+  const expiryItems = batches
+    .filter((b) => b.expiryDate)
+    .map((b) => {
+      const expMs = new Date(`${b.expiryDate}T00:00:00`).getTime();
+      const days = Math.round((expMs - todayMs) / (1000 * 60 * 60 * 24));
+      return {
+        batch: b.batchNumber,
+        name: `${b.itemName} (${b.itemCode})`,
+        supplier: b.supplierBatchRef || '—',
+        stock: b.primaryUom || '—',
+        expiry: b.expiryDate,
+        days,
+        status: days < 0 ? 'EXPIRED' : 'ACTION_NEEDED',
+      };
+    })
+    .filter((b) => b.days <= 90)
+    .sort((a, b) => a.days - b.days);
 
   // KPI stats calculations
   const totalSkus = stockItems.length;
-  const totalUnits = stockItems.reduce((acc, i) => acc + i.total, 0);
-  const totalValuationPaise = rows.reduce((acc, r) => acc + (r.valuationAmountPaise || 0), 0);
-  const expiringCount = stockItems.filter(i => checkExpiryWarning(i.nearestExpiry)).length + expiryItems.length;
+  const totalUnits = stockItems.reduce((acc, i) => acc + Number(i.total || 0), 0);
+  const totalValuationPaise = rows.reduce((acc, r) => acc + Number(r.valuationAmountPaise || 0), 0);
+  const expiringCount = expiryItems.length;
 
   return (
     <div className="h-full flex flex-col bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100 transition-colors">
@@ -248,7 +274,7 @@ export function StockBalancesPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
                   {stockItems.map((item) => (
-                    <tr key={item.sku} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group">
+                    <tr key={item.key} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group">
                       <td className="px-4 py-4 text-center"><input type="checkbox" className="rounded border-slate-300 dark:border-slate-600 bg-transparent" /></td>
                       <td className="px-6 py-4">
                         <div className="font-bold text-slate-900 dark:text-white flex items-center transition-colors">
@@ -333,7 +359,13 @@ export function StockBalancesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
-                {expiryItems.map((item, idx) => (
+                {expiryItems.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="px-6 py-10 text-center text-xs text-slate-500 dark:text-slate-400">
+                      No expired or near-expiry batches (≤ 90 days) found in the database.
+                    </td>
+                  </tr>
+                ) : expiryItems.map((item, idx) => (
                   <tr key={idx} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group">
                     <td className="px-6 py-4">
                       <div className="font-bold text-slate-900 dark:text-white transition-colors">{item.name}</div>
@@ -369,7 +401,7 @@ export function StockBalancesPage() {
               <h3 className="font-bold text-slate-800 dark:text-white text-lg transition-colors">New Stock Journal</h3>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-sm transition-colors">Create a journal entry to handle stock write-offs or physical count corrections.</p>
               <button 
-                onClick={() => window.location.href = '/inventory/adjustments'}
+                onClick={() => navigate('/inventory/adjustments')}
                 className="mt-6 bg-slate-900 dark:bg-amber-500/20 dark:border dark:border-amber-500/50 text-white dark:text-amber-400 px-6 py-2 rounded-xl text-sm font-bold shadow-xs hover:bg-slate-800 dark:hover:bg-amber-500/30 transition-colors"
               >
                 Go to Stock Adjustments

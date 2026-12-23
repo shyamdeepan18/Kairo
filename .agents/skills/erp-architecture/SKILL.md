@@ -1,3 +1,8 @@
+---
+name: erp-architecture
+description: Core architecture, monorepo layout, module boundaries, design philosophy, and engineering conventions for Kairo ERP (Fastify, PostgreSQL/Drizzle, Redis, React). Note: supplement with newer Phase 2/GAP 11 skills for portal auth, tax/GST, migrations, and security isolation.
+---
+
 # ERP Architecture Skill
 
 Use this context whenever working on any part of this codebase.

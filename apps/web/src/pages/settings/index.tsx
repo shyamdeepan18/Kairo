@@ -28,6 +28,7 @@ const SETTINGS_NAV = [
   { key: '/settings/custom-fields',   label: 'Custom Fields',       icon: <NodeIndexOutlined /> },
   { key: '/settings/print-templates', label: 'Print Templates',     icon: <PrinterOutlined /> },
   { key: '/settings/integrations',    label: 'Integrations',        icon: <ApiOutlined /> },
+  { key: '/settings/portal-users',    label: 'Partner Portal',      icon: <TeamOutlined /> },
   { key: '/settings/user-guide',      label: 'User Guide & Workflows', icon: <ReadOutlined /> },
 ];
 

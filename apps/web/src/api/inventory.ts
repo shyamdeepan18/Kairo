@@ -53,6 +53,23 @@ export const inventoryApi = {
   },
   itemBatches: (_companyId: string, itemId: string) =>
     api.get(`${BASE}/items/${itemId}/batches`).then((r) => r.data.data as Array<{ id: string; batchNumber: string; expiryDate: string | null; qcStatus: string }>),
+  batches: {
+    list: (params?: { itemId?: string; qcStatus?: string; search?: string }) =>
+      api.get(`${BASE}/batches`, { params }).then((r) => r.data.data as Array<{
+        id: string; itemId: string; itemCode: string; itemName: string; primaryUom: string;
+        batchNumber: string; supplierBatchRef: string | null; manufactureDate: string | null;
+        expiryDate: string | null; qcStatus: string; isActive: boolean; createdAt: string;
+      }>),
+  },
+  serials: {
+    list: (params?: { itemId?: string; status?: string; search?: string }) =>
+      api.get(`${BASE}/serials`, { params }).then((r) => r.data.data as Array<{
+        id: string; itemId: string; itemCode: string; itemName: string; serialNumber: string;
+        currentStatus: string; currentWarehouseId: string | null; warehouseName: string | null;
+        receiptDocumentType: string | null; receiptDocumentNumber: string | null;
+        warrantyExpiry: string | null; createdAt: string;
+      }>),
+  },
 };
 
 export const invErr = (e: any): string =>

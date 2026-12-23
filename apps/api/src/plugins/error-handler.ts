@@ -56,6 +56,14 @@ const CONSTRAINT_MESSAGES: Record<string, (val: string) => string> = {
     `Department code ${val ? `'${val}' ` : ''}already exists for this company.`,
   employees_number_uq: (val) =>
     `Employee number ${val ? `'${val}' ` : ''}already exists for this company.`,
+  leave_types_company_code_uq: (val) =>
+    `Leave type code ${val ? `'${val}' ` : ''}already exists for this company.`,
+  salary_components_code_uq: (val) =>
+    `Salary component code ${val ? `'${val}' ` : ''}already exists for this company.`,
+  asset_categories_company_name_uq: (val) =>
+    `Asset category ${val ? `'${val}' ` : ''}already exists for this company.`,
+  fixed_assets_company_code_uq: (val) =>
+    `Asset code ${val ? `'${val}' ` : ''}already exists for this company.`,
   document_number_series_uq: () =>
     `A number series with this prefix or configuration already exists.`,
   company_modules_company_module_uq: () =>
