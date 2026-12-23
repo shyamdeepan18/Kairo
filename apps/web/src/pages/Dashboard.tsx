@@ -139,7 +139,7 @@ export function DashboardPage() {
       <Row gutter={[16, 16]}>
         {/* Today's Sales Revenue */}
         <Col xs={24} sm={12} lg={6}>
-          <Card bordered={false} className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+          <Card variant="borderless" className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
             <div className="flex justify-between items-center">
               <div className="p-2.5 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-blue-600 dark:text-blue-400">
                 <DollarSign size={22} />
@@ -158,7 +158,7 @@ export function DashboardPage() {
 
         {/* Open Purchase Orders */}
         <Col xs={24} sm={12} lg={6}>
-          <Card bordered={false} className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+          <Card variant="borderless" className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
             <div className="flex justify-between items-center">
               <div className="p-2.5 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg text-indigo-600 dark:text-indigo-400">
                 <ShoppingBag size={22} />
@@ -177,7 +177,7 @@ export function DashboardPage() {
 
         {/* Outstanding Receivables */}
         <Col xs={24} sm={12} lg={6}>
-          <Card bordered={false} className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+          <Card variant="borderless" className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
             <div className="flex justify-between items-center">
               <div className="p-2.5 bg-emerald-50 dark:bg-emerald-900/30 rounded-lg text-emerald-600 dark:text-emerald-400">
                 <TrendingUp size={22} />
@@ -198,7 +198,7 @@ export function DashboardPage() {
 
         {/* Outstanding Payables */}
         <Col xs={24} sm={12} lg={6}>
-          <Card bordered={false} className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+          <Card variant="borderless" className="rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
             <div className="flex justify-between items-center">
               <div className="p-2.5 bg-rose-50 dark:bg-rose-900/30 rounded-lg text-rose-500">
                 <AlertTriangle size={22} />
@@ -219,7 +219,7 @@ export function DashboardPage() {
       </Row>
 
       {/* Operations Huddle / Highlights */}
-      <Card bordered={false} className="rounded-xl bg-gradient-to-r from-slate-50 to-indigo-50/40 dark:from-slate-800 dark:to-slate-800 border border-slate-200 dark:border-slate-700">
+      <Card variant="borderless" className="rounded-xl bg-gradient-to-r from-slate-50 to-indigo-50/40 dark:from-slate-800 dark:to-slate-800 border border-slate-200 dark:border-slate-700">
         <div className="flex items-center gap-2 mb-4">
           <Sun size={24} className="text-amber-500" />
           <h2 className="m-0 text-base font-bold text-slate-900 dark:text-white">Daily Operational Briefing</h2>
@@ -274,7 +274,7 @@ export function DashboardPage() {
       {/* Real-time Sales Telemetry Chart & Recent Invoices */}
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={15}>
-          <Card title="Sales Revenue Telemetry" bordered={false} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
+          <Card title="Sales Revenue Telemetry" variant="borderless" className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
             <div className="h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={defaultTelemetry} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
@@ -299,7 +299,7 @@ export function DashboardPage() {
           <Card 
             title="Recent Invoiced Sales" 
             extra={<Button type="link" size="small" onClick={() => navigate('/sales/invoices')}>View All</Button>}
-            bordered={false} 
+            variant="borderless" 
             className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm h-full"
           >
             {data?.recentSales && data.recentSales.length > 0 ? (
@@ -327,7 +327,7 @@ export function DashboardPage() {
   );
 
   const pendingApprovalsTab = (
-    <Card bordered={false} className="rounded-xl border border-slate-200 dark:border-slate-700">
+    <Card variant="borderless" className="rounded-xl border border-slate-200 dark:border-slate-700">
       <div className="mb-4 flex justify-between items-center">
         <div>
           <Title level={4} style={{ margin: 0 }}>Pending Approval Workflows</Title>
@@ -353,7 +353,7 @@ export function DashboardPage() {
   );
 
   const lowStockTab = (
-    <Card bordered={false} className="rounded-xl border border-slate-200 dark:border-slate-700">
+    <Card variant="borderless" className="rounded-xl border border-slate-200 dark:border-slate-700">
       <div className="mb-4 flex justify-between items-center">
         <div>
           <Title level={4} style={{ margin: 0 }}>Low Stock Watchlist</Title>
@@ -395,7 +395,7 @@ export function DashboardPage() {
     <div className="max-w-[1400px] mx-auto p-4 md:p-6">
       <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="m-0 flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="m-0 flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
             <Activity className="text-blue-600" /> Executive Business Command Center
           </h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">Real-time enterprise resource telemetry, financials & operational controls</p>
@@ -415,7 +415,7 @@ export function DashboardPage() {
               hoverable
               onClick={() => navigate('/sales/quotations')}
               className="rounded-xl shadow-xs border border-indigo-100 dark:border-indigo-900/50 bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-900/20 dark:to-slate-800 transition-all hover:scale-[1.02]"
-              bodyStyle={{ padding: '16px 20px' }}
+              styles={{ body: { padding: '16px 20px' } }}
             >
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-indigo-500 text-white rounded-lg shadow-sm">
@@ -433,7 +433,7 @@ export function DashboardPage() {
               hoverable
               onClick={() => navigate('/purchase/orders')}
               className="rounded-xl shadow-xs border border-purple-100 dark:border-purple-900/50 bg-gradient-to-br from-purple-50 to-white dark:from-purple-900/20 dark:to-slate-800 transition-all hover:scale-[1.02]"
-              bodyStyle={{ padding: '16px 20px' }}
+              styles={{ body: { padding: '16px 20px' } }}
             >
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-purple-500 text-white rounded-lg shadow-sm">
@@ -451,7 +451,7 @@ export function DashboardPage() {
               hoverable
               onClick={() => navigate('/accounting/jv')}
               className="rounded-xl shadow-xs border border-emerald-100 dark:border-emerald-900/50 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-900/20 dark:to-slate-800 transition-all hover:scale-[1.02]"
-              bodyStyle={{ padding: '16px 20px' }}
+              styles={{ body: { padding: '16px 20px' } }}
             >
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-emerald-500 text-white rounded-lg shadow-sm">
@@ -469,7 +469,7 @@ export function DashboardPage() {
               hoverable
               onClick={() => navigate('/masters/customers')}
               className="rounded-xl shadow-xs border border-blue-100 dark:border-blue-900/50 bg-gradient-to-br from-blue-50 to-white dark:from-blue-900/20 dark:to-slate-800 transition-all hover:scale-[1.02]"
-              bodyStyle={{ padding: '16px 20px' }}
+              styles={{ body: { padding: '16px 20px' } }}
             >
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-blue-500 text-white rounded-lg shadow-sm">

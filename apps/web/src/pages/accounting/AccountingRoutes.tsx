@@ -8,6 +8,7 @@ import GstReportsPage from './GstReports';
 import { GeneralLedgerReport } from '../reports/GeneralLedgerReport';
 import BankReconciliationPage from './BankReconciliation';
 import { ProjectAccountingPage } from './ProjectAccounting';
+import { FixedAssetsPage } from './FixedAssetsPage';
 
 export function AccountingRoutes() {
   return (
@@ -16,6 +17,7 @@ export function AccountingRoutes() {
       <Route path="jv" element={<JournalVouchersPage />} />
       <Route path="journal" element={<JournalVouchersPage />} />
       <Route path="projects" element={<ProjectAccountingPage />} />
+      <Route path="fixed-assets" element={<FixedAssetsPage />} />
       <Route path="bank-reconciliation" element={<BankReconciliationPage />} />
       <Route path="trial-balance" element={<TrialBalanceReportPage />} />
       <Route path="profit-loss" element={<ProfitLossReport />} />

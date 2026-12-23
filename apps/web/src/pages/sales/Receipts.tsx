@@ -166,7 +166,7 @@ export function SalesReceiptsPage() {
               <span className="text-xs text-slate-300 dark:text-slate-700">/</span>
               <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Receipts</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               Customer Receipts
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">

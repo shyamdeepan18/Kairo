@@ -74,10 +74,9 @@ export function CommandPalette() {
       closable={false}
       width={600}
       styles={{
-        body: { padding: 0 },
+        body: { padding: 0, borderRadius: 12, overflow: 'hidden' },
         mask: { backdropFilter: 'blur(4px)' }
       }}
-      bodyStyle={{ padding: 0, borderRadius: 12, overflow: 'hidden' }}
     >
       <Input
         size="large"

@@ -17,7 +17,9 @@
     "test:integration": "playwright test tests/integration",
     "test:regression": "playwright test",
     "test:smoke": "playwright test tests/e2e/smoke.spec.ts",
-    "test:report": "playwright show-report docs/qa/reports/playwright-html"
+    "test:report": "playwright show-report docs/qa/reports/playwright-html",
+    "gate": "bash scripts/quality-gate.sh",
+    "gate:fast": "bash scripts/quality-gate.sh --fast"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

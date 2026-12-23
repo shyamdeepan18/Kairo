@@ -1,11 +1,11 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { eq, and, desc, sql, inArray } from 'drizzle-orm';
+import { eq, and, asc, desc, sql, inArray } from 'drizzle-orm';
 import {
   db,
   stockBalances, stockLedgerEntries,
   stockAdjustments, stockAdjustmentLines,
   stockTransfers, stockTransferLines,
-  items, itemBatches, warehouses, plants,
+  items, itemBatches, itemSerials, warehouses, plants,
 } from '@erp/db';
 import { z } from 'zod';
 import {
@@ -461,6 +461,93 @@ export default async function inventoryRoutes(app: FastifyInstance) {
     if (!adj) return reply.code(404).send({ error: 'Not found' });
     await db.update(stockAdjustments).set({ status: 'rejected', rejectedAt: new Date(), rejectedBy: uid, updatedAt: new Date() }).where(byTenantId(stockAdjustments, id, cid));
     return reply.send({ ok: true, status: 'rejected' });
+  });
+
+  // List all batches across the company with FEFO expiry ordering
+  app.get('/batches', {
+    preHandler: [app.authenticate, resolveTenantContext, authorize('inventory.stock.view')],
+  }, async (request, reply) => {
+    const cid = tenant(request).companyId;
+    const q = request.query as { itemId?: string; qcStatus?: string; search?: string };
+    const conds = [eq(itemBatches.companyId, cid)];
+    if (q.itemId) conds.push(eq(itemBatches.itemId, q.itemId));
+    if (q.qcStatus) conds.push(eq(itemBatches.qcStatus, q.qcStatus));
+
+    const rows = await db.select({
+      id: itemBatches.id,
+      itemId: itemBatches.itemId,
+      itemCode: items.itemCode,
+      itemName: items.itemName,
+      primaryUom: items.primaryUom,
+      batchNumber: itemBatches.batchNumber,
+      supplierBatchRef: itemBatches.supplierBatchRef,
+      manufactureDate: itemBatches.manufactureDate,
+      expiryDate: itemBatches.expiryDate,
+      qcStatus: itemBatches.qcStatus,
+      isActive: itemBatches.isActive,
+      createdAt: itemBatches.createdAt,
+    })
+      .from(itemBatches)
+      .innerJoin(items, eq(itemBatches.itemId, items.id))
+      .where(and(...conds))
+      .orderBy(sql`${itemBatches.expiryDate} ASC NULLS LAST`, asc(itemBatches.batchNumber))
+      .limit(500);
+
+    const search = q.search?.trim().toLowerCase();
+    const filtered = search
+      ? rows.filter((r) =>
+          r.batchNumber.toLowerCase().includes(search) ||
+          r.itemCode.toLowerCase().includes(search) ||
+          r.itemName.toLowerCase().includes(search) ||
+          (r.supplierBatchRef ?? '').toLowerCase().includes(search)
+        )
+      : rows;
+
+    return reply.send({ data: filtered });
+  });
+
+  // List all serial numbers across the company with warehouse & receipt traceability
+  app.get('/serials', {
+    preHandler: [app.authenticate, resolveTenantContext, authorize('inventory.stock.view')],
+  }, async (request, reply) => {
+    const cid = tenant(request).companyId;
+    const q = request.query as { itemId?: string; status?: string; search?: string };
+    const conds = [eq(itemSerials.companyId, cid)];
+    if (q.itemId) conds.push(eq(itemSerials.itemId, q.itemId));
+    if (q.status) conds.push(eq(itemSerials.currentStatus, q.status));
+
+    const rows = await db.select({
+      id: itemSerials.id,
+      itemId: itemSerials.itemId,
+      itemCode: items.itemCode,
+      itemName: items.itemName,
+      serialNumber: itemSerials.serialNumber,
+      currentStatus: itemSerials.currentStatus,
+      currentWarehouseId: itemSerials.currentWarehouseId,
+      warehouseName: warehouses.name,
+      receiptDocumentType: itemSerials.receiptDocumentType,
+      receiptDocumentNumber: itemSerials.receiptDocumentNumber,
+      warrantyExpiry: itemSerials.warrantyExpiry,
+      createdAt: itemSerials.createdAt,
+    })
+      .from(itemSerials)
+      .innerJoin(items, eq(itemSerials.itemId, items.id))
+      .leftJoin(warehouses, eq(itemSerials.currentWarehouseId, warehouses.id))
+      .where(and(...conds))
+      .orderBy(desc(itemSerials.createdAt))
+      .limit(500);
+
+    const search = q.search?.trim().toLowerCase();
+    const filtered = search
+      ? rows.filter((r) =>
+          r.serialNumber.toLowerCase().includes(search) ||
+          r.itemCode.toLowerCase().includes(search) ||
+          r.itemName.toLowerCase().includes(search) ||
+          (r.receiptDocumentNumber ?? '').toLowerCase().includes(search)
+        )
+      : rows;
+
+    return reply.send({ data: filtered });
   });
 
   // List batches for a batch-tracked item (used by transfer/adjustment line pickers)

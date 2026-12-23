@@ -142,7 +142,7 @@ export function StockAdjustmentsPage() {
               <span className="text-xs text-slate-300 dark:text-slate-700">/</span>
               <span className="text-xs font-medium text-amber-600 dark:text-amber-400">Adjustments</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               Stock Adjustments
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -334,7 +334,7 @@ export function StockAdjustmentsPage() {
       </div>
 
       <Drawer
-        title={<span className="font-bold text-slate-900">New Stock Adjustment</span>}
+        title={<span className="font-bold text-slate-900 dark:text-white">New Stock Adjustment</span>}
         open={drawer}
         onClose={async () => { if (await confirmClose(form)) { form.resetFields(); setDrawer(false); } }}
         width={900}
@@ -365,17 +365,17 @@ export function StockAdjustmentsPage() {
             <Input.TextArea rows={2} className="rounded-lg" />
           </Form.Item>
 
-          <div className="pt-4 mt-4 border-t border-slate-200">
+          <div className="pt-4 mt-4 border-t border-slate-200 dark:border-slate-700">
             <div className="flex justify-between items-center mb-3">
-              <h3 className="font-bold text-slate-800">Adjustment Lines</h3>
-              <button type="button" onClick={() => setLines((ls) => [...ls, newLine()])} className="flex items-center text-xs font-bold text-cyan-600 bg-cyan-50 px-3 py-1.5 rounded hover:bg-cyan-100 transition-colors">
+              <h3 className="font-bold text-slate-800 dark:text-slate-200">Adjustment Lines</h3>
+              <button type="button" onClick={() => setLines((ls) => [...ls, newLine()])} className="flex items-center text-xs font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/50 px-3 py-1.5 rounded hover:bg-cyan-100 dark:hover:bg-cyan-900/60 transition-colors">
                 <Plus className="w-3.5 h-3.5 mr-1" /> Add Line
               </button>
             </div>
             
-            <div className="border border-slate-200 rounded-lg overflow-x-auto">
+            <div className="border border-slate-200 dark:border-slate-700 rounded-lg overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 border-b text-xs text-slate-500 uppercase">
+                <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 uppercase">
                   <tr>
                     <th className="px-4 py-3 font-bold w-32">Direction</th>
                     <th className="px-4 py-3 font-bold">Item</th>
@@ -386,9 +386,9 @@ export function StockAdjustmentsPage() {
                     <th className="px-4 py-3 font-bold w-12 text-center"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {lines.map((l) => (
-                    <tr key={l.key} className="bg-white">
+                    <tr key={l.key} className="bg-white dark:bg-slate-900">
                       <td className="px-4 py-2">
                         <Select size="small" value={l.movementType} onChange={(val) => setLine(l.key, { movementType: val as any })} style={{ width: 110 }}>
                           <Select.Option value="adjustment_in"><div className="flex items-center text-emerald-600"><ArrowUpCircle className="w-3 h-3 mr-1" /> In</div></Select.Option>
@@ -414,7 +414,7 @@ export function StockAdjustmentsPage() {
                       <td className="px-4 py-2">
                         <InputNumber size="small" value={l.valuationRatePaise} min={0} precision={2} style={{ width: 100 }} onChange={(val) => setLine(l.key, { valuationRatePaise: val ?? 0 })} prefix="₹" />
                       </td>
-                      <td className="px-4 py-2 text-right font-mono font-medium text-slate-700">
+                      <td className="px-4 py-2 text-right font-mono font-medium text-slate-700 dark:text-slate-200">
                         ₹{((l.valuationRatePaise || 0) * (l.quantity || 0)).toFixed(2)}
                       </td>
                       <td className="px-4 py-2 text-center">
@@ -428,9 +428,9 @@ export function StockAdjustmentsPage() {
               </table>
             </div>
             
-            <div className="flex justify-end mt-4 p-3 bg-slate-50 rounded-lg">
-              <span className="text-slate-500 mr-2">Total Value Adjustment:</span>
-              <span className="font-bold font-mono text-slate-900 text-lg">
+            <div className="flex justify-end mt-4 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
+              <span className="text-slate-500 dark:text-slate-400 mr-2">Total Value Adjustment:</span>
+              <span className="font-bold font-mono text-slate-900 dark:text-white text-lg">
                 ₹{lines.reduce((s, l) => s + (l.valuationRatePaise || 0) * (l.quantity || 0), 0).toFixed(2)}
               </span>
             </div>

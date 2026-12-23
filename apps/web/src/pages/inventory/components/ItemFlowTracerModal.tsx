@@ -121,7 +121,7 @@ export const ItemFlowTracerModal: React.FC<ItemFlowTracerModalProps> = ({
 
   return createPortal(
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-2xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col max-h-[85vh]">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col max-h-[85vh]">
         {/* Modal Header */}
         <div className="bg-slate-900 text-white p-5 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
@@ -143,26 +143,26 @@ export const ItemFlowTracerModal: React.FC<ItemFlowTracerModalProps> = ({
         </div>
 
         {/* Batch Info Card */}
-        <div className="p-6 bg-slate-50 border-b border-slate-200 shrink-0 space-y-4">
+        <div className="p-6 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 shrink-0 space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
-            <div className="bg-white p-3 rounded-xl border border-slate-200">
+            <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">Item Description</span>
-              <strong className="text-slate-900 font-sans text-sm truncate block">{displayName}</strong>
+              <strong className="text-slate-900 dark:text-white font-sans text-sm truncate block">{displayName}</strong>
             </div>
 
-            <div className="bg-white p-3 rounded-xl border border-slate-200">
+            <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">Batch Reference</span>
-              <strong className="text-cyan-700">{batchNo || 'STANDARD'}</strong>
+              <strong className="text-cyan-700 dark:text-cyan-400">{batchNo || 'STANDARD'}</strong>
             </div>
 
-            <div className="bg-white p-3 rounded-xl border border-slate-200">
+            <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">Ledger Source</span>
-              <strong className="text-slate-800 font-sans">{realSteps ? 'Live DB Ledger' : 'Standard Baseline'}</strong>
+              <strong className="text-slate-800 dark:text-slate-200 font-sans">{realSteps ? 'Live DB Ledger' : 'Standard Baseline'}</strong>
             </div>
 
-            <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-emerald-900">
-              <span className="text-emerald-700 text-[10px] uppercase block font-bold">Current Stock Balance</span>
-              <strong className="text-emerald-950 text-base">{displayStock} Units Remaining</strong>
+            <div className="bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-xl border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200">
+              <span className="text-emerald-700 dark:text-emerald-400 text-[10px] uppercase block font-bold">Current Stock Balance</span>
+              <strong className="text-emerald-950 dark:text-emerald-100 text-base">{displayStock} Units Remaining</strong>
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@ export const ItemFlowTracerModal: React.FC<ItemFlowTracerModalProps> = ({
             )}
           </div>
 
-          <div className="relative border-l-2 border-slate-200 ml-4 space-y-6">
+          <div className="relative border-l-2 border-slate-200 dark:border-slate-700 ml-4 space-y-6">
             {stepsToDisplay.map((step, idx) => (
               <div key={idx} className="relative pl-6">
                 {/* Node Icon */}
@@ -197,34 +197,34 @@ export const ItemFlowTracerModal: React.FC<ItemFlowTracerModalProps> = ({
                 </div>
 
                 {/* Content Box */}
-                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1 text-xs">
+                <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-1 text-xs">
                   <div className="flex items-center justify-between">
                     <span className={`px-2 py-0.5 text-[10px] font-bold rounded ${
-                      step.type === 'PURCHASE_INWARD' ? 'bg-emerald-100 text-emerald-800' :
-                      step.type === 'RETAIL_SALE' ? 'bg-blue-100 text-blue-800' :
-                      step.type === 'CUSTOMER_RETURN' ? 'bg-purple-100 text-purple-800' :
-                      'bg-amber-100 text-amber-800'
+                      step.type === 'PURCHASE_INWARD' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' :
+                      step.type === 'RETAIL_SALE' ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300' :
+                      step.type === 'CUSTOMER_RETURN' ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300' :
+                      'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
                     }`}>
                       {step.type.replace('_', ' ')}
                     </span>
                     <span className="text-[11px] font-mono text-slate-400">{step.date}</span>
                   </div>
 
-                  <div className="font-bold text-slate-900 text-sm">{step.entityName}</div>
-                  <div className="text-[11px] font-mono text-slate-500">
+                  <div className="font-bold text-slate-900 dark:text-white text-sm">{step.entityName}</div>
+                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                     Ref: <strong>{step.referenceNo}</strong>
                     {step.rateUnit > 0 && <> | Valuation Rate: <strong>₹{step.rateUnit.toFixed(2)}</strong></>}
                   </div>
 
                   {step.notes && (
-                    <div className="text-[11px] text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200 mt-2 font-sans">
+                    <div className="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-2 rounded-lg border border-amber-200 dark:border-amber-800 mt-2 font-sans">
                       Note: {step.notes}
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between font-mono font-bold text-slate-700 text-[11px]">
-                    <span>Movement: <strong className={step.qtyChange > 0 ? 'text-emerald-700' : 'text-rose-700'}>{step.qtyChange > 0 ? `+${step.qtyChange}` : step.qtyChange} Units</strong></span>
-                    <span>Resulting Stock Balance: <strong className="text-slate-900">{step.balanceQty} Units</strong></span>
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between font-mono font-bold text-slate-700 dark:text-slate-300 text-[11px]">
+                    <span>Movement: <strong className={step.qtyChange > 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}>{step.qtyChange > 0 ? `+${step.qtyChange}` : step.qtyChange} Units</strong></span>
+                    <span>Resulting Stock Balance: <strong className="text-slate-900 dark:text-white">{step.balanceQty} Units</strong></span>
                   </div>
                 </div>
               </div>

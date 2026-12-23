@@ -114,6 +114,108 @@
   },
   "suites": [
     {
+      "title": "e2e/o2c/o2c-ui.spec.ts",
+      "file": "e2e/o2c/o2c-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "O2C UI E2E Flow",
+          "file": "e2e/o2c/o2c-ui.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "All Sales screens load cleanly and Sales Order creation form opens without errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5061,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:25.959Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa9887b5290ec73d4ea9-0926e564d3b8336a6134",
+              "file": "e2e/o2c/o2c-ui.spec.ts",
+              "line": 6,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/p2p/p2p-ui.spec.ts",
+      "file": "e2e/p2p/p2p-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "P2P UI E2E Flow",
+          "file": "e2e/p2p/p2p-ui.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "All Purchase screens load cleanly and PO creation form opens without errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6199,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:31.320Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b9c565e137fa8f3b1708-c82a639729a344c0aea1",
+              "file": "e2e/p2p/p2p-ui.spec.ts",
+              "line": 6,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "e2e/smoke.spec.ts",
       "file": "e2e/smoke.spec.ts",
       "column": 0,
@@ -128,7 +230,7 @@
           "specs": [
             {
               "title": "User can log in, select company, and navigate across all modules without crash",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -141,63 +243,18 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 533,
-                      "error": {
-                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5173/login\", waiting until \"load\"\u001b[22m\n",
-                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5173/login\", waiting until \"load\"\u001b[22m\n\n    at LoginPage.goto (/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts:11:21)\n    at /Users/shyam18/SEGA/ERP/tests/e2e/smoke.spec.ts:11:21",
-                        "location": {
-                          "file": "/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts",
-                          "column": 21,
-                          "line": 11
-                        },
-                        "snippet": "   at page-objects/LoginPage.ts:11\n\n   9 |\n  10 |   async goto() {\n> 11 |     await this.page.goto('/login');\n     |                     ^\n  12 |     await this.page.waitForLoadState('domcontentloaded');\n  13 |   }\n  14 |"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts",
-                            "column": 21,
-                            "line": 11
-                          },
-                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5173/login\", waiting until \"load\"\u001b[22m\n\n\n   at page-objects/LoginPage.ts:11\n\n   9 |\n  10 |   async goto() {\n> 11 |     await this.page.goto('/login');\n     |                     ^\n  12 |     await this.page.waitForLoadState('domcontentloaded');\n  13 |   }\n  14 |\n    at LoginPage.goto (/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts:11:21)\n    at /Users/shyam18/SEGA/ERP/tests/e2e/smoke.spec.ts:11:21"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 10331,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:56:59.645Z",
+                      "startTime": "2026-12-23T03:15:37.531Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--72c1a-s-all-modules-without-crash-chromium/test-failed-1.png"
-                        },
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--72c1a-s-all-modules-without-crash-chromium/video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--72c1a-s-all-modules-without-crash-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--72c1a-s-all-modules-without-crash-chromium/trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts",
-                        "column": 21,
-                        "line": 11
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "aa58ad17b2d44b8d86cc-21a5727c6ad4a255c8f4",
@@ -207,7 +264,7 @@
             },
             {
               "title": "Invalid credentials trigger appropriate validation alert",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -218,70 +275,76 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 175,
-                      "error": {
-                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5173/login\", waiting until \"load\"\u001b[22m\n",
-                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5173/login\", waiting until \"load\"\u001b[22m\n\n    at LoginPage.goto (/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts:11:21)\n    at /Users/shyam18/SEGA/ERP/tests/e2e/smoke.spec.ts:59:21",
-                        "location": {
-                          "file": "/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts",
-                          "column": 21,
-                          "line": 11
-                        },
-                        "snippet": "   at page-objects/LoginPage.ts:11\n\n   9 |\n  10 |   async goto() {\n> 11 |     await this.page.goto('/login');\n     |                     ^\n  12 |     await this.page.waitForLoadState('domcontentloaded');\n  13 |   }\n  14 |"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts",
-                            "column": 21,
-                            "line": 11
-                          },
-                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5173/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5173/login\", waiting until \"load\"\u001b[22m\n\n\n   at page-objects/LoginPage.ts:11\n\n   9 |\n  10 |   async goto() {\n> 11 |     await this.page.goto('/login');\n     |                     ^\n  12 |     await this.page.waitForLoadState('domcontentloaded');\n  13 |   }\n  14 |\n    at LoginPage.goto (/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts:11:21)\n    at /Users/shyam18/SEGA/ERP/tests/e2e/smoke.spec.ts:59:21"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 776,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:02.190Z",
+                      "startTime": "2026-12-23T03:15:47.869Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--8a218-ppropriate-validation-alert-chromium/test-failed-1.png"
-                        },
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--8a218-ppropriate-validation-alert-chromium/video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--8a218-ppropriate-validation-alert-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/e2e-smoke-ERP-Smoke-Suite--8a218-ppropriate-validation-alert-chromium/trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/Users/shyam18/SEGA/ERP/tests/page-objects/LoginPage.ts",
-                        "column": 21,
-                        "line": 11
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "aa58ad17b2d44b8d86cc-9ced8d3578d645e91343",
               "file": "e2e/smoke.spec.ts",
               "line": 57,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e/subcontracting/subcontracting-ui.spec.ts",
+      "file": "e2e/subcontracting/subcontracting-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Subcontracting, Inventory Tracking, Payroll & Fixed Assets UI E2E",
+          "file": "e2e/subcontracting/subcontracting-ui.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "All manufacturing, portal, payroll, fixed-asset, and tracking screens load without errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6568,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:48.655Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fe78983b3155b064ffc0-56e4403601d8c6ceede0",
+              "file": "e2e/subcontracting/subcontracting-ui.spec.ts",
+              "line": 6,
               "column": 7
             }
           ]
@@ -303,7 +366,7 @@
           "specs": [
             {
               "title": "Balanced Journal Voucher (JV) Creation & Double-Entry Integrity",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -314,56 +377,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        },
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/api/accounting-api.spec.ts",
-                            "column": 23,
-                            "line": 20
-                          },
-                          "message": "TypeError: Cannot read properties of undefined (reading 'close')\n\n  18 |\n  19 |   test.afterAll(async () => {\n> 20 |     await dbValidator.close();\n     |                       ^\n  21 |   });\n  22 |\n  23 |   test('Balanced Journal Voucher (JV) Creation & Double-Entry Integrity', async () => {\n    at /Users/shyam18/SEGA/ERP/tests/integration/api/accounting-api.spec.ts:20:23"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 50,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:02.744Z",
+                      "startTime": "2026-12-23T03:15:55.243Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-accounting-ea0e6-tion-Double-Entry-Integrity-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-accounting-ea0e6-tion-Double-Entry-Integrity-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-accounting-ea0e6-tion-Double-Entry-Integrity-chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "e614796056732edb2769-ffc68b248e731c75d326",
@@ -384,20 +411,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:02.789Z",
+                      "startTime": "2026-12-23T03:15:55.362Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "e614796056732edb2769-b3b52302c5c26022cb3a",
@@ -418,20 +445,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:02.791Z",
+                      "startTime": "2026-12-23T03:15:55.378Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "e614796056732edb2769-e79a49f0cad032f20bc8",
@@ -458,7 +485,7 @@
           "specs": [
             {
               "title": "Duplicate Vendor ID / Supplier Code returns 409 Conflict with friendly warning message",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -469,43 +496,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 11,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.051Z",
+                      "startTime": "2026-12-23T03:15:55.411Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-duplicate--a392c-th-friendly-warning-message-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-duplicate--a392c-th-friendly-warning-message-chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "8292adf7992709d21ce3-d619de9ecc439f4c2761",
@@ -526,20 +530,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.089Z",
+                      "startTime": "2026-12-23T03:15:55.487Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "8292adf7992709d21ce3-dd2163b104b15e713801",
@@ -560,20 +564,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.091Z",
+                      "startTime": "2026-12-23T03:15:55.500Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "8292adf7992709d21ce3-c9a718ebc2123d1ac022",
@@ -600,7 +604,7 @@
           "specs": [
             {
               "title": "1. Blanket Purchase Order lifecycle (Draft -> Submit -> Approve)",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -611,56 +615,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 4,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        },
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/api/extended-modules.spec.ts",
-                            "column": 24,
-                            "line": 20
-                          },
-                          "message": "TypeError: Cannot read properties of undefined (reading 'close')\n\n  18 |\n  19 |   test.afterAll(async () => {\n> 20 |     await finValidator.close();\n     |                        ^\n  21 |   });\n  22 |\n  23 |   test('1. Blanket Purchase Order lifecycle (Draft -> Submit -> Approve)', async () => {\n    at /Users/shyam18/SEGA/ERP/tests/integration/api/extended-modules.spec.ts:20:24"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 44,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.354Z",
+                      "startTime": "2026-12-23T03:15:55.517Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-extended-m-6c965-e-Draft---Submit---Approve--chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-extended-m-6c965-e-Draft---Submit---Approve--chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-extended-m-6c965-e-Draft---Submit---Approve--chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "6bf6235d5c2cf5302ed2-4194f06cb7bf09cc068d",
@@ -681,20 +649,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 43,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.398Z",
+                      "startTime": "2026-12-23T03:15:55.622Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "6bf6235d5c2cf5302ed2-5634495329562e437f9d",
@@ -715,20 +683,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 70,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.401Z",
+                      "startTime": "2026-12-23T03:15:55.669Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "6bf6235d5c2cf5302ed2-3cdf8376a7579a6988d2",
@@ -749,25 +717,76 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 68,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.403Z",
+                      "startTime": "2026-12-23T03:15:55.743Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "6bf6235d5c2cf5302ed2-4362702388a338cf39e9",
               "file": "integration/api/extended-modules.spec.ts",
               "line": 145,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "integration/api/fefo-expiry.spec.ts",
+      "file": "integration/api/fefo-expiry.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "GAP 5: Automated FEFO & Expired Batch Dispatch Rejection",
+          "file": "integration/api/fefo-expiry.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Blocks delivery approval when batch is expired and excludes it from FEFO recommendations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 68,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:55.827Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0243481771a680f0db10-ae8dc8173ed4f96a2342",
+              "file": "integration/api/fefo-expiry.spec.ts",
+              "line": 23,
               "column": 7
             }
           ]
@@ -789,7 +808,7 @@
           "specs": [
             {
               "title": "Full O2C Flow: Customer -> Inward Stock -> SO -> Reservation -> Dispatch -> Invoicing -> Receipt",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -800,56 +819,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 5,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        },
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/api/o2c-api.spec.ts",
-                            "column": 23,
-                            "line": 20
-                          },
-                          "message": "TypeError: Cannot read properties of undefined (reading 'close')\n\n  18 |\n  19 |   test.afterAll(async () => {\n> 20 |     await dbValidator.close();\n     |                       ^\n  21 |   });\n  22 |\n  23 |   test('Full O2C Flow: Customer -> Inward Stock -> SO -> Reservation -> Dispatch -> Invoicing -> Receipt', async () => {\n    at /Users/shyam18/SEGA/ERP/tests/integration/api/o2c-api.spec.ts:20:23"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 156,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.667Z",
+                      "startTime": "2026-12-23T03:15:55.957Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-o2c-api-Or-13d4e-patch---Invoicing---Receipt-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-o2c-api-Or-13d4e-patch---Invoicing---Receipt-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-o2c-api-Or-13d4e-patch---Invoicing---Receipt-chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "9e6a54c709bca21e1b28-3fd16bc1439572be56ef",
@@ -876,7 +859,7 @@
           "specs": [
             {
               "title": "Full P2P Flow: Supplier -> Item -> PO -> GRN -> Invoicing -> Payment & Verification",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -887,61 +870,229 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        },
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/api/p2p-api.spec.ts",
-                            "column": 23,
-                            "line": 20
-                          },
-                          "message": "TypeError: Cannot read properties of undefined (reading 'close')\n\n  18 |\n  19 |   test.afterAll(async () => {\n> 20 |     await dbValidator.close();\n     |                       ^\n  21 |   });\n  22 |\n  23 |   test('Full P2P Flow: Supplier -> Item -> PO -> GRN -> Invoicing -> Payment & Verification', async () => {\n    at /Users/shyam18/SEGA/ERP/tests/integration/api/p2p-api.spec.ts:20:23"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 103,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:03.977Z",
+                      "startTime": "2026-12-23T03:15:56.174Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-p2p-api-Pr-7c82b-cing---Payment-Verification-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-p2p-api-Pr-7c82b-cing---Payment-Verification-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-p2p-api-Pr-7c82b-cing---Payment-Verification-chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "494d6abcf0224fe2e2a2-5a6135a9cf9f76d7378a",
               "file": "integration/api/p2p-api.spec.ts",
               "line": 23,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "integration/api/payroll-and-assets.spec.ts",
+      "file": "integration/api/payroll-and-assets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HR/Payroll, Fixed Assets & Ed25519 License Verification",
+          "file": "integration/api/payroll-and-assets.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Payroll lifecycle: Dept -> Employee -> Attendance -> Pay Period -> Payslip -> Approve GL -> Pay",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 51,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:56.409Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "92b2d3e9083c17281649-5246d3767636daf6f25b",
+              "file": "integration/api/payroll-and-assets.spec.ts",
+              "line": 26,
+              "column": 7
+            },
+            {
+              "title": "Fixed Assets lifecycle: Category -> Capitalize -> Depreciate -> Idempotent skip -> Dispose",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 31,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:56.522Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "92b2d3e9083c17281649-6569118625d3caaedf1a",
+              "file": "integration/api/payroll-and-assets.spec.ts",
+              "line": 97,
+              "column": 7
+            },
+            {
+              "title": "Ed25519 LicenseService verifies valid keys and rejects tampered, expired, and unsigned blobs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:56.557Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "92b2d3e9083c17281649-07420ad3c7fdbf85b48c",
+              "file": "integration/api/payroll-and-assets.spec.ts",
+              "line": 159,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "integration/api/portal-and-inventory.spec.ts",
+      "file": "integration/api/portal-and-inventory.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "GAP 11 Partner Portal & Inventory Batch/Serial Endpoints",
+          "file": "integration/api/portal-and-inventory.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Inventory Batch & Serial Tracking APIs return tenant-scoped records",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:56.572Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a41150d64cfcfb70dc3-630de4f9325ae29c3f2e",
+              "file": "integration/api/portal-and-inventory.spec.ts",
+              "line": 39,
+              "column": 7
+            },
+            {
+              "title": "Supplier & Customer Portal full lifecycle with strict security isolation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T03:15:56.641Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5a41150d64cfcfb70dc3-2fce79ed7f448f835e1b",
+              "file": "integration/api/portal-and-inventory.spec.ts",
+              "line": 48,
               "column": 7
             }
           ]
@@ -963,7 +1114,7 @@
           "specs": [
             {
               "title": "Subcontracting Flow: Vendor -> JWO -> Outward Challan -> Inward Receipt & Cost Capitalization",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -974,56 +1125,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        },
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/api/subcontracting-api.spec.ts",
-                            "column": 23,
-                            "line": 20
-                          },
-                          "message": "TypeError: Cannot read properties of undefined (reading 'close')\n\n  18 |\n  19 |   test.afterAll(async () => {\n> 20 |     await dbValidator.close();\n     |                       ^\n  21 |   });\n  22 |\n  23 |   test('Subcontracting Flow: Vendor -> JWO -> Outward Challan -> Inward Receipt & Cost Capitalization', async () => {\n    at /Users/shyam18/SEGA/ERP/tests/integration/api/subcontracting-api.spec.ts:20:23"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 119,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:04.281Z",
+                      "startTime": "2026-12-23T03:15:56.913Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-subcontrac-008b2-Receipt-Cost-Capitalization-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-subcontrac-008b2-Receipt-Cost-Capitalization-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-api-subcontrac-008b2-Receipt-Cost-Capitalization-chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "572c488b1998ac974da7-8e8d0fd2e11a1f478ce7",
@@ -1050,7 +1165,7 @@
           "specs": [
             {
               "title": "Invariant 1 (Double-Entry Financial Equilibrium): All posted journal entries must strictly balance (Dr == Cr)",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -1061,71 +1176,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 8,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 9,
-                      "error": {
-                        "message": "AggregateError: ",
-                        "stack": "AggregateError: \n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:16:52",
-                        "location": {
-                          "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                          "column": 52,
-                          "line": 16
-                        },
-                        "snippet": "  14 |\n  15 |   test('Invariant 1 (Double-Entry Financial Equilibrium): All posted journal entries must strictly balance (Dr == Cr)', async () => {\n> 16 |     const unbalancedEntries = await dbValidator.sql`\n     |                                                    ^\n  17 |       SELECT je.id, je.entry_number, je.document_type,\n  18 |              SUM(jel.debit_amount_paise) as total_debit,\n  19 |              SUM(jel.credit_amount_paise) as total_credit,"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                            "column": 52,
-                            "line": 16
-                          },
-                          "message": "AggregateError: \n\n  14 |\n  15 |   test('Invariant 1 (Double-Entry Financial Equilibrium): All posted journal entries must strictly balance (Dr == Cr)', async () => {\n> 16 |     const unbalancedEntries = await dbValidator.sql`\n     |                                                    ^\n  17 |       SELECT je.id, je.entry_number, je.document_type,\n  18 |              SUM(jel.debit_amount_paise) as total_debit,\n  19 |              SUM(jel.credit_amount_paise) as total_credit,\n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:16:52"
-                        },
-                        {
-                          "location": {
-                            "file": "Error: connect ECONNREFUSED :",
-                            "column": 5433,
-                            "line": 1
-                          },
-                          "message": "Error: connect ECONNREFUSED ::1:5433\n    at Error: connect ECONNREFUSED ::1:5433"
-                        },
-                        {
-                          "message": "Error: connect ECONNREFUSED 127.0.0.1:5433"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:04.585Z",
+                      "startTime": "2026-12-23T03:15:57.095Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-0e5e3-ust-strictly-balance-Dr-Cr--chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-0e5e3-ust-strictly-balance-Dr-Cr--chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-0e5e3-ust-strictly-balance-Dr-Cr--chromium/trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                        "column": 52,
-                        "line": 16
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "5ba2310e519ab8d3ecf6-7189c1484c248fa855eb",
@@ -1135,7 +1199,7 @@
             },
             {
               "title": "Invariant 2 (Movement-Based Inventory): All stock movements have valid non-null movement types and positive valuation rates on inward movements",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -1146,71 +1210,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 9,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 9,
-                      "error": {
-                        "message": "AggregateError: ",
-                        "stack": "AggregateError: \n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:31:46",
-                        "location": {
-                          "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                          "column": 46,
-                          "line": 31
-                        },
-                        "snippet": "  29 |\n  30 |   test('Invariant 2 (Movement-Based Inventory): All stock movements have valid non-null movement types and positive valuation rates on inward movements', async () => {\n> 31 |     const invalidSles = await dbValidator.sql`\n     |                                              ^\n  32 |       SELECT id, document_type, document_number, movement_type, quantity, valuation_rate_paise\n  33 |       FROM stock_ledger_entries\n  34 |       WHERE movement_type IS NULL"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                            "column": 46,
-                            "line": 31
-                          },
-                          "message": "AggregateError: \n\n  29 |\n  30 |   test('Invariant 2 (Movement-Based Inventory): All stock movements have valid non-null movement types and positive valuation rates on inward movements', async () => {\n> 31 |     const invalidSles = await dbValidator.sql`\n     |                                              ^\n  32 |       SELECT id, document_type, document_number, movement_type, quantity, valuation_rate_paise\n  33 |       FROM stock_ledger_entries\n  34 |       WHERE movement_type IS NULL\n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:31:46"
-                        },
-                        {
-                          "location": {
-                            "file": "Error: connect ECONNREFUSED :",
-                            "column": 5433,
-                            "line": 1
-                          },
-                          "message": "Error: connect ECONNREFUSED ::1:5433\n    at Error: connect ECONNREFUSED ::1:5433"
-                        },
-                        {
-                          "message": "Error: connect ECONNREFUSED 127.0.0.1:5433"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:04.894Z",
+                      "startTime": "2026-12-23T03:15:57.112Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-b8adc-n-rates-on-inward-movements-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-b8adc-n-rates-on-inward-movements-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-b8adc-n-rates-on-inward-movements-chromium/trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                        "column": 46,
-                        "line": 31
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "5ba2310e519ab8d3ecf6-3f7e9f59f920527cfcf5",
@@ -1220,7 +1233,7 @@
             },
             {
               "title": "Invariant 3 (Multi-Tenant Isolation): No orphan or cross-tenant records in core transaction ledgers",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -1231,71 +1244,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 10,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 9,
-                      "error": {
-                        "message": "AggregateError: ",
-                        "stack": "AggregateError: \n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:42:45",
-                        "location": {
-                          "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                          "column": 45,
-                          "line": 42
-                        },
-                        "snippet": "  40 |\n  41 |   test('Invariant 3 (Multi-Tenant Isolation): No orphan or cross-tenant records in core transaction ledgers', async () => {\n> 42 |     const orphanSles = await dbValidator.sql`\n     |                                             ^\n  43 |       SELECT count(*)::int as count\n  44 |       FROM stock_ledger_entries sle\n  45 |       LEFT JOIN companies c ON sle.company_id = c.id"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                            "column": 45,
-                            "line": 42
-                          },
-                          "message": "AggregateError: \n\n  40 |\n  41 |   test('Invariant 3 (Multi-Tenant Isolation): No orphan or cross-tenant records in core transaction ledgers', async () => {\n> 42 |     const orphanSles = await dbValidator.sql`\n     |                                             ^\n  43 |       SELECT count(*)::int as count\n  44 |       FROM stock_ledger_entries sle\n  45 |       LEFT JOIN companies c ON sle.company_id = c.id\n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:42:45"
-                        },
-                        {
-                          "location": {
-                            "file": "Error: connect ECONNREFUSED :",
-                            "column": 5433,
-                            "line": 1
-                          },
-                          "message": "Error: connect ECONNREFUSED ::1:5433\n    at Error: connect ECONNREFUSED ::1:5433"
-                        },
-                        {
-                          "message": "Error: connect ECONNREFUSED 127.0.0.1:5433"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:05.198Z",
+                      "startTime": "2026-12-23T03:15:57.117Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-b6427-in-core-transaction-ledgers-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-b6427-in-core-transaction-ledgers-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-b6427-in-core-transaction-ledgers-chromium/trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                        "column": 45,
-                        "line": 42
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "5ba2310e519ab8d3ecf6-738bf540202f1a17f43c",
@@ -1305,7 +1267,7 @@
             },
             {
               "title": "Invariant 4 (Auditability): Posted journal entries and stock ledger entries must have recorded creator UUIDs and valid fiscal periods",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -1316,71 +1278,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 11,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 9,
-                      "error": {
-                        "message": "AggregateError: ",
-                        "stack": "AggregateError: \n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:60:52",
-                        "location": {
-                          "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                          "column": 52,
-                          "line": 60
-                        },
-                        "snippet": "  58 |\n  59 |   test('Invariant 4 (Auditability): Posted journal entries and stock ledger entries must have recorded creator UUIDs and valid fiscal periods', async () => {\n> 60 |     const unAuditedJournals = await dbValidator.sql`\n     |                                                    ^\n  61 |       SELECT count(*)::int as count\n  62 |       FROM journal_entries\n  63 |       WHERE created_by IS NULL OR fiscal_year IS NULL OR posting_date IS NULL"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                            "column": 52,
-                            "line": 60
-                          },
-                          "message": "AggregateError: \n\n  58 |\n  59 |   test('Invariant 4 (Auditability): Posted journal entries and stock ledger entries must have recorded creator UUIDs and valid fiscal periods', async () => {\n> 60 |     const unAuditedJournals = await dbValidator.sql`\n     |                                                    ^\n  61 |       SELECT count(*)::int as count\n  62 |       FROM journal_entries\n  63 |       WHERE created_by IS NULL OR fiscal_year IS NULL OR posting_date IS NULL\n    at cachedError (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:170:23)\n    at Query (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/query.js:36:24)\n    at DbValidator.sql (/Users/shyam18/SEGA/ERP/node_modules/.pnpm/postgres@3.4.9/node_modules/postgres/cjs/src/index.js:112:11)\n    at /Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts:60:52"
-                        },
-                        {
-                          "location": {
-                            "file": "Error: connect ECONNREFUSED :",
-                            "column": 5433,
-                            "line": 1
-                          },
-                          "message": "Error: connect ECONNREFUSED ::1:5433\n    at Error: connect ECONNREFUSED ::1:5433"
-                        },
-                        {
-                          "message": "Error: connect ECONNREFUSED 127.0.0.1:5433"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:05.504Z",
+                      "startTime": "2026-12-23T03:15:57.121Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-323a1-Ds-and-valid-fiscal-periods-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-323a1-Ds-and-valid-fiscal-periods-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-database-datab-323a1-Ds-and-valid-fiscal-periods-chromium/trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/Users/shyam18/SEGA/ERP/tests/integration/database/database-invariants.spec.ts",
-                        "column": 52,
-                        "line": 60
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "5ba2310e519ab8d3ecf6-93cc0f26bc9d21e8fbc4",
@@ -1407,7 +1318,7 @@
           "specs": [
             {
               "title": "Complete Lifecycle: Initial Stock -> SO -> Reservation -> Delivery (COGS) -> Invoice (Revenue) -> Receipt -> Final Reconciliation",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -1418,56 +1329,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 12,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        },
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/deep-validation/deep-o2c-financial.spec.ts",
-                            "column": 24,
-                            "line": 20
-                          },
-                          "message": "TypeError: Cannot read properties of undefined (reading 'close')\n\n  18 |\n  19 |   test.afterAll(async () => {\n> 20 |     await finValidator.close();\n     |                        ^\n  21 |   });\n  22 |\n  23 |   test('Complete Lifecycle: Initial Stock -> SO -> Reservation -> Delivery (COGS) -> Invoice (Revenue) -> Receipt -> Final Reconciliation', async () => {\n    at /Users/shyam18/SEGA/ERP/tests/integration/deep-validation/deep-o2c-financial.spec.ts:20:24"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 146,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:05.814Z",
+                      "startTime": "2026-12-23T03:15:57.135Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-deep-validatio-d781d-eipt---Final-Reconciliation-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-deep-validatio-d781d-eipt---Final-Reconciliation-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-deep-validatio-d781d-eipt---Final-Reconciliation-chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "d5d6688430095a331ebc-8e18de95f58b44b85d59",
@@ -1494,7 +1369,7 @@
           "specs": [
             {
               "title": "Complete Lifecycle: Item -> PO -> GRN -> Invoice -> Payment -> Final Multi-Tier Financial Reconciliation",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -1505,56 +1380,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 13,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 0,
-                      "error": {
-                        "message": "TypeError: fetch failed",
-                        "stack": "TypeError: fetch failed",
-                        "cause": {
-                          "message": "AggregateError: ",
-                          "stack": "AggregateError: "
-                        }
-                      },
-                      "errors": [
-                        {
-                          "message": "TypeError: fetch failed\n[cause]: AggregateError: "
-                        },
-                        {
-                          "location": {
-                            "file": "/Users/shyam18/SEGA/ERP/tests/integration/deep-validation/deep-p2p-financial.spec.ts",
-                            "column": 24,
-                            "line": 20
-                          },
-                          "message": "TypeError: Cannot read properties of undefined (reading 'close')\n\n  18 |\n  19 |   test.afterAll(async () => {\n> 20 |     await finValidator.close();\n     |                        ^\n  21 |   });\n  22 |\n  23 |   test('Complete Lifecycle: Item -> PO -> GRN -> Invoice -> Payment -> Final Multi-Tier Financial Reconciliation', async () => {\n    at /Users/shyam18/SEGA/ERP/tests/integration/deep-validation/deep-p2p-financial.spec.ts:20:24"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 117,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:06.122Z",
+                      "startTime": "2026-12-23T03:15:57.342Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-deep-validatio-0d5ee-er-Financial-Reconciliation-chromium/error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-deep-validatio-0d5ee-er-Financial-Reconciliation-chromium/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/Users/shyam18/SEGA/ERP/test-results/integration-deep-validatio-0d5ee-er-Financial-Reconciliation-chromium/trace.zip"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "77054e0c5d9d09aa8975-5175747bcfe2ac48bff5",
@@ -1575,20 +1414,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 63,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-25T16:57:06.165Z",
+                      "startTime": "2026-12-23T03:15:57.507Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
               "id": "77054e0c5d9d09aa8975-d5aef9194ce4cded93fa",
@@ -1603,11 +1442,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-25T16:56:59.207Z",
-    "duration": 6964.696000000001,
-    "expected": 0,
-    "skipped": 8,
-    "unexpected": 14,
+    "startTime": "2026-12-23T03:15:25.576Z",
+    "duration": 32066.911,
+    "expected": 31,
+    "skipped": 0,
+    "unexpected": 0,
     "flaky": 0
   }
 }

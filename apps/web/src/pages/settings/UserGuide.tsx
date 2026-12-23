@@ -329,7 +329,7 @@ export function UserGuidePage() {
               <span className="text-xs text-slate-300 dark:text-slate-700">/</span>
               <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">User Guide</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               System Workflow & Operations Guide
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -532,6 +532,32 @@ export function UserGuidePage() {
               );
             })}
           </div>
+        </div>
+
+        {/* Partner Portal (GAP 11) Help Section */}
+        <div className="mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+            Vendor & Customer Self-Service Portal (GAP 11)
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+            Create isolated external accounts for suppliers and customers under <strong>Settings → Partner Portal</strong> (<code>/settings/portal-users</code>). External partners sign in at <code>/portal/login</code> and only see their own company-scoped documents.
+          </p>
+          <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-5">
+            <li><strong>Suppliers:</strong> View open Purchase Orders, submit Advance Shipping Notices (ASNs), upload GST invoice references, view payment settlements, and print AP statements.</li>
+            <li><strong>Customers:</strong> Track Sales Orders and Dispatches, view/print Tax Invoices, submit bank/UPI payment claims with UTR references, and print AR statements.</li>
+            <li><strong>Invariant Safety:</strong> External portal submissions never mutate stock or General Ledger balances directly; internal staff reviews them before recording GRNs, Purchase Invoices, or Sales Receipts.</li>
+          </ul>
+        </div>
+
+        {/* HR & Payroll + Fixed Assets Help Section */}
+        <div className="mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+            HR & Payroll and Fixed Assets
+          </h3>
+          <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><strong>HR & Payroll (<code>/payroll</code>):</strong> Set up departments and employees, mark attendance (drives automatic LOP deductions), approve leave requests (stamps attendance automatically), generate monthly payslips with integer-paise EPF/ESI/PT/TDS deductions, approve to post balanced accrual GL vouchers (<code>4210/4230/4240</code> vs <code>2430/2440/2450/2460/2420</code>), and mark paid to settle from Bank (<code>1520</code>).</li>
+            <li><strong>Fixed Assets (<code>/accounting/fixed-assets</code>):</strong> Create asset categories linked to COA accounts (<code>1130</code> Asset, <code>1190</code> Accum. Depn, <code>4800</code> Expense), register & capitalize assets, run idempotent SLM/WDV period depreciation, and dispose/write-off with automatic Gain/Loss GL posting.</li>
+          </ul>
         </div>
       </div>
     </div>

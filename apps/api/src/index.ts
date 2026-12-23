@@ -9,6 +9,7 @@ import taxPlugin from './plugins/tax.js';
 import inventoryPlugin from './plugins/inventory.js';
 import salesPlugin from './plugins/sales.js';
 import manufacturingPlugin from './plugins/manufacturing.js';
+import hrPayrollAssetsPlugin from './plugins/hr-payroll-assets.js';
 import governancePlugin from './plugins/governance.js';
 import auditPlugin from './plugins/audit.js';
 import errorHandlerPlugin from './plugins/error-handler.js';
@@ -25,6 +26,9 @@ import reportsRoutes from './routes/reports.js';
 import adminRoutes from './routes/admin.js';
 import accountingRoutes from './routes/accounting.js';
 import notificationsRoutes from './routes/notifications.js';
+import portalRoutes from './routes/portal.js';
+import payrollRoutes from './routes/payroll.js';
+import fixedAssetsRoutes from './routes/fixed-assets.js';
 import { PermissionService } from './services/permissions.js';
 
 const app = Fastify({
@@ -87,6 +91,9 @@ async function start() {
   // Phase 8: Manufacturing wiring — registers manufacturing.bom status transitions
   await app.register(manufacturingPlugin);
 
+  // HR/Payroll & Fixed Assets posting templates and status transitions
+  await app.register(hrPayrollAssetsPlugin);
+
   // Permission roadmap item 2: approval workflows + licensing (approvalEngine, licenseService)
   await app.register(governancePlugin);
 
@@ -114,6 +121,12 @@ async function start() {
   await app.register(accountingRoutes, { prefix: '/api/accounting' });
   // Notifications: in-app alerts, pending approvals, low stock
   await app.register(notificationsRoutes, { prefix: '/api/notifications' });
+  // GAP 11: Vendor & Customer Self-Service Portal (isolated auth + staging queues + admin console)
+  await app.register(portalRoutes, { prefix: '/api/portal' });
+  // HR & Payroll module (departments, employees, attendance, leaves, pay periods, payslips)
+  await app.register(payrollRoutes, { prefix: '/api/payroll' });
+  // Fixed Assets module (categories, capitalization, SLM/WDV depreciation, disposal)
+  await app.register(fixedAssetsRoutes, { prefix: '/api/fixed-assets' });
   // System Admin portal — platform-owner only (isSystemAdmin = true)
   await app.register(adminRoutes, { prefix: '/api/admin' });
 

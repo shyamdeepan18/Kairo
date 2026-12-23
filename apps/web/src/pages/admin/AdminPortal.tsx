@@ -1212,7 +1212,7 @@ export function AdminPortalPage() {
         open={editUserRolePlantModal.open}
         onCancel={() => setEditUserRolePlantModal({ open: false, user: null, roleId: null, roleName: null, currentPlantId: null })}
         footer={null}
-        destroyOnClose
+        destroyOnHidden
       >
         <p style={{ color: 'var(--ant-color-text-secondary)', fontSize: 13 }}>
           Restrict <strong>{editUserRolePlantModal.user?.fullName}</strong>'s access under <strong>{editUserRolePlantModal.roleName}</strong> to a specific plant, or select <strong>All Plants</strong> for company-wide access.
